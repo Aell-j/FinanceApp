@@ -30,8 +30,8 @@ namespace FinanceApp
             LoadData(currentType);
             btn_additem.Visibility = Visibility.Visible;
             btn_edititem.Visibility = Visibility.Collapsed;
-
         }
+
 
         public AddItem(Transaction transaction)
         {
@@ -48,6 +48,7 @@ namespace FinanceApp
 
         }
 
+        // Добавить Транзакцию
         private void Add_Click(object sender, RoutedEventArgs e)
         { 
             if(!ValidateFields()) {  return; }
@@ -77,6 +78,7 @@ namespace FinanceApp
             }
         }
 
+        // Редктировать транзакцию
         private void Edit_Click(object sender, RoutedEventArgs e)
         {
             if(!ValidateFields()) { return; }
@@ -106,6 +108,7 @@ namespace FinanceApp
             }
         }
 
+        // Проверка полей
         private bool ValidateFields()
         {
             string description = txt_description.Text;
@@ -152,6 +155,8 @@ namespace FinanceApp
             }
 
         }
+
+        // Кнопка расходы
         private void btn_expense_Click(object sender, RoutedEventArgs e)
         {
             LoadData("Расходы");
@@ -159,6 +164,7 @@ namespace FinanceApp
             btn_income.Style = (Style)FindResource("NotActiveButton");
         }
 
+        // Кнопка доходы
         private void btn_income_Click(object sender, RoutedEventArgs e)
         {
             LoadData("Доходы");

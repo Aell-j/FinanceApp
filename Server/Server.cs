@@ -10,6 +10,10 @@ namespace Server
     {
         static void Main()
         {
+            Console.WriteLine("Ожидание подключения WPF приложения...\n");
+
+            TcpListener listener = new TcpListener(IPAddress.Any, 8888);
+            listener.Start();
 
             Console.WriteLine("=== СЕРВЕР Finance App ===");
             Console.WriteLine("Сервер запущен на порту 8888");
@@ -21,10 +25,7 @@ namespace Server
             string email = Console.ReadLine();
 
             Console.WriteLine($"\nДанные сохранены: {login} | {email}");
-            Console.WriteLine("Ожидание подключения WPF приложения...\n");
 
-            TcpListener listener = new TcpListener(IPAddress.Any, 8888);
-            listener.Start();
 
             while (true)
             {

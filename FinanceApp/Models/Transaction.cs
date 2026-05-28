@@ -31,7 +31,7 @@ namespace FinanceApp.Models
         }
 
         public string Category { get; set; }
-        public string Date { get { return TransactionDate.ToString("yyyy-MM-dd HH:mm"); } }
+        public string Date { get { return TransactionDate.ToString("yyyy-MM-dd"); } }
         public string AmountFormatted { get; set; }
 
         public string Icon => Type == "Доходы" ? "↑" : "↓";

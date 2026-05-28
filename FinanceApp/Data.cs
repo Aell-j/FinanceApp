@@ -196,28 +196,11 @@ namespace FinanceApp.Windows
         {
             List<Transaction> transactions = new List<Transaction>();
 
-            string query = "";
-
-            if (sort == "date" && sortOrder == "desc")
-                query = "SELECT * FROM aelina.transactions ORDER BY transaction_date DESC";
-            else if (sort == "date" && sortOrder == "asc")
-                query = "SELECT * FROM aelina.transactions ORDER BY transaction_date ASC";
-            else if (sort == "amount" && sortOrder == "desc")
-                query = "SELECT * FROM aelina.transactions ORDER BY amount DESC";
-            else if (sort == "amount" && sortOrder == "asc")
-                query = "SELECT * FROM aelina.transactions ORDER BY amount ASC";
-            else if (sort == "category" && sortOrder == "desc")
-                query = "SELECT c.category_name, t.amount, t.description, t.type, t.transaction_date FROM aelina.transactions t " +
-                    "JOIN aelina.categories c ON c.id = t.category_id ORDER BY category_id DESC";
-            else if (sort == "category" && sortOrder == "asc")
-                query = "SELECT c.category_name, t.amount, t.description, t.type, t.transaction_date FROM aelina.transactions t " +
-                    "JOIN aelina.categories c ON c.id = t.category_id ORDER BY category_id ASC";
-            else if (sort == "type" && sortOrder == "desc")
-                query = "SELECT * FROM aelina.transactions ORDER BY type DESC";
-            else if (sort == "type" && sortOrder == "asc")
-                query = "SELECT * FROM aelina.transactions ORDER BY type ASC";
-            else
-                query = "SELECT * FROM Transactions ORDER BY Date DESC";
+            string query = @"
+                            SELECT t.*, c.category_name 
+                            FROM aelina.transactions t
+                            LEFT JOIN aelina.categories c ON t.category_id = c.id
+                            ORDER BY " + GetOrderBy(sort, sortOrder);
 
             using (var conn = new NpgsqlConnection(connectionString))
             {
@@ -232,14 +215,12 @@ namespace FinanceApp.Windows
                             reader.GetInt32(0),
                             reader.GetInt32(1),
                             reader.GetDecimal(2),
-                            reader.IsDBNull(3) ? null : reader.GetString(3),
+                            reader.IsDBNull(3) ? null : reader.GetString(3), 
                             reader.GetString(4),
                             reader.GetDateTime(5)
                         );
 
-                        transaction.Category =
-                            reader.IsDBNull(6) ? "Без категории" : reader.GetString(6);
-
+                        transaction.Category = reader.IsDBNull(6) ? "Без категории" : reader.GetString(6);
                         transactions.Add(transaction);
                     }
                 }
@@ -248,6 +229,23 @@ namespace FinanceApp.Windows
             return transactions;
         }
 
+        // Вспомогательная функция
+        private string GetOrderBy(string sort, string sortOrder)
+        {
+            string orderDirection = sortOrder == "desc" ? "DESC" : "ASC";
+
+            switch (sort)
+            {
+                case "amount":
+                    return $"t.amount {orderDirection}";
+                case "category":
+                    return $"c.category_name {orderDirection}";
+                case "type":
+                    return $"t.type {orderDirection}";
+                default: // date
+                    return $"t.transaction_date {orderDirection}";
+            }
+        }
         // Получение Суммы по типу
         public decimal GetTotalByType(string type)
         {

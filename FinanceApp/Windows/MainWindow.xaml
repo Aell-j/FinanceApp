@@ -411,7 +411,7 @@
             </Border>
 
             <Grid x:Name="ContentArea" Margin="0,60,0,0">
-                <ScrollViewer x:Name="DashboardPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="DashboardPage" Visibility="Visible" VerticalScrollBarVisibility="Auto">
                     <Grid Margin="24">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -614,7 +614,7 @@
                     </Grid>
                 </ScrollViewer>
 
-                <ScrollViewer x:Name="TransactionsPage" Visibility="Visible" VerticalScrollBarVisibility="Auto">
+                <ScrollViewer x:Name="TransactionsPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
                     <Grid Margin="24">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -629,7 +629,7 @@
                         <Border Grid.Row="1" Style="{StaticResource CardStyle}">
                             <StackPanel>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
-                                    <TextBox Text="Отсортировать" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFAFAFA" HorizontalAlignment="Center"></TextBox>
+                                    <TextBox Text="Отсортировать" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFAFAFA" HorizontalAlignment="Center" VerticalAlignment="Center"></TextBox>
                                     <Button Click="SortByDate_Click" Style="{StaticResource SortButtonStyle}" Background="{x:Null}">
                                         <StackPanel Orientation="Horizontal">
                                             <TextBlock Text="📅 По дате"/>

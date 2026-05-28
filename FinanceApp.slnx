@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="../../../../../Mac/Home/Pictures/Диаграммы.png" />
+    <File Path="database.txt" />
+  </Folder>
   <Project Path="FinanceApp/FinanceApp.csproj" />
   <Project Path="Server/Server.csproj" Id="03776227-fc2a-414e-b216-3092e52df6f0" />
 </Solution>

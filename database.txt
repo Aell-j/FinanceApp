@@ -1,0 +1,18 @@
+-- Таблица категорий
+CREATE TABLE aelina.categories (
+    id SERIAL PRIMARY KEY,
+    category_name VARCHAR(250) NOT NULL,
+    type VARCHAR(50) NOT NULL
+);
+
+-- Таблица транзакций
+CREATE TABLE aelina.transactions (
+    id SERIAL PRIMARY KEY,
+    category_id INT NOT NULL ,
+    amount decimal(10,2) NOT NULL ,
+    description text,
+    type VARCHAR(50) NOT NULL,
+    transaction_date DATE,
+    FOREIGN KEY (category_id) REFERENCES aelina.categories(id)
+);
+
