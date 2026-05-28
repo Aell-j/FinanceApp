@@ -1,6 +1,11 @@
-﻿using System;
+﻿using FinanceApp.Models;
+using FinanceApp.Windows;
+using MaterialDesignThemes.Wpf;
+using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Text;
+using System.Transactions;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -9,41 +14,55 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
-using System.Data;
-using FinanceApp.Models;
-using MaterialDesignThemes.Wpf;
-using FinanceApp.Windows;
+using Transaction = FinanceApp.Models.Transaction;
 
 namespace FinanceApp
 {
     public partial class AddItem : Window
     {
         private static Data db = new Data();
+        private int currentTransactionId = 0;
+        private string currentType = "Расходы";
+
         public AddItem()
         {
             InitializeComponent();
-            LoadData("Доходы");
+            LoadData(currentType);
+            btn_additem.Visibility = Visibility.Visible;
+            btn_edititem.Visibility = Visibility.Collapsed;
 
         }
 
-        private void Button_Click(object sender, RoutedEventArgs e)
+        public AddItem(Transaction transaction)
         {
-            string description = txt_description.Text;
-            if(!decimal.TryParse(txt_amount.Text, out decimal amount))
-            {
-                MessageBox.Show("Введите корректное значение числа(не строка и не отрицательное число)");
-                return;
-            }
-            if(cmb_category.SelectedItem == null)
-            {
-                MessageBox.Show("Пожалуйста, выберите категорию");
-                return;
-            }
-            Category selected = (Category)cmb_category.SelectedItem;
-            string categoryName = selected.CategoryName;
-            string type = selected.Type;
+            InitializeComponent();
+            currentTransactionId = transaction.Id;
+            currentType = transaction.Type;
+            LoadData(currentType);
+            txt_amount.Text = transaction.Amount.ToString();
+            txt_description.Text = transaction.Description.ToString();
 
-            Transaction transaction = new Transaction(0, selected.Id, amount, description, type, DateTime.Now);
+            SelecteCategory(transaction.Categoryid);
+            btn_additem.Visibility = Visibility.Visible;
+            btn_edititem.Visibility = Visibility.Collapsed;
+
+        }
+
+        private void Add_Click(object sender, RoutedEventArgs e)
+        { 
+            if(!ValidateFields()) {  return; }
+
+            Category selected = (Category)cmb_category.SelectedItem;
+
+            Transaction transaction = new Transaction(
+                0,
+                selected.Id,
+                decimal.Parse(txt_amount.Text),
+                txt_description.Text.Trim(),
+                currentType,
+                DateTime.Now
+            );
+
             bool success = db.AddTransaction(transaction);
 
             if(success)
@@ -58,14 +77,81 @@ namespace FinanceApp
             }
         }
 
+        private void Edit_Click(object sender, RoutedEventArgs e)
+        {
+            if(!ValidateFields()) { return; }
+            Category selected = (Category)cmb_category.SelectedItem;
+            decimal amount = decimal.Parse(txt_amount.Text);
+            string description = txt_description.Text;
+
+            Transaction transaction = new Transaction(
+                currentTransactionId,
+                selected.Id,
+                amount,
+                description,
+                selected.Type,
+                DateTime.Now
+            );
+
+            bool success = db.EditTransaction(transaction);
+            if (success)
+            {
+                MessageBox.Show("Запись успешно изменена!");
+                this.Close();
+            }
+            else
+            {
+                MessageBox.Show("Ошибка при изменении записи. Пожалуйста, повторите попытку.");
+                return;
+            }
+        }
+
+        private bool ValidateFields()
+        {
+            string description = txt_description.Text;
+            if (string.IsNullOrWhiteSpace(txt_description.Text))
+            {
+                txt_description.Text = "Без наименования";
+            }
+            if (!decimal.TryParse(txt_amount.Text, out decimal amount) || amount <= 0)
+            {
+                MessageBox.Show("Введите корректное значение числа(не строка и не отрицательное число)");
+                return false;
+            }
+            if (cmb_category.SelectedItem == null)
+            {
+                MessageBox.Show("Пожалуйста, выберите категорию");
+                return false;
+            }
+            return true;
+        }
 
         private void LoadData(string type)
         {
-            var categories = db.GetCategoriesByType(type);
+            currentType = type;
+            var categories = db.GetCategoriesByType(currentType);
             cmb_category.ItemsSource = categories;
             cmb_category.DisplayMemberPath = "CategoryName";
+            cmb_category.SelectedIndex = 0;
         }
 
+        private void SelecteCategory(int CategoryId)
+        {
+            var items = cmb_category.ItemsSource as System.Collections.IEnumerable;
+            if (items == null) { return; }
+
+            int index = 0;
+            foreach ( Category item in items)
+            {
+                if (item.Id == CategoryId)
+                {
+                    cmb_category.SelectedIndex = index;
+                    break;
+                }
+                index++;
+            }
+
+        }
         private void btn_expense_Click(object sender, RoutedEventArgs e)
         {
             LoadData("Расходы");
@@ -84,6 +170,5 @@ namespace FinanceApp
         {
             this.Close();
         }
-
     }
 }

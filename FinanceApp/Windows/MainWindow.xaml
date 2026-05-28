@@ -4,74 +4,1035 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:FinanceApp"
+        xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
         mc:Ignorable="d"
-        Title="Finance Planning"
-        WindowState="Maximized"
-        WindowStartupLocation="CenterScreen"
-        ResizeMode="CanResize"
-        Background="#222222" Width="1337">
+        Title="Finance Planning" Height="800" Width="1400"
+        Background="#111214"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        ResizeMode="CanResizeWithGrip">
 
     <Window.Resources>
-        <Style x:Key="ActiveButton" TargetType="Button">
-            <Setter Property="Foreground" Value="Black"/>
-            <Setter Property="Background" Value="#D385ff"/>
-            <Setter Property="Height" Value="40"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Effect">
+
+        <Style TargetType="ScrollBar">
+            <Setter Property="Width" Value="6"/>
+
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
                 <Setter.Value>
-                    <DropShadowEffect
-        Color="#D385FF"
-        BlurRadius="30"
-        ShadowDepth="0"
-        Opacity="0.3"/>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Track x:Name="PART_Track" IsDirectionReversed="True">
+                            <Track.Thumb>
+                                <Thumb Background="#3A3D45">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Border Background="{TemplateBinding Background}" CornerRadius="3"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                        </Track>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1E2126"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
                 </Setter.Value>
             </Setter>
+        </Style>
+
+
+        <Style x:Key="CardStyle" TargetType="Border">
+            <Setter Property="Background" Value="#1E2126"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="24"/>
+        </Style>
+
+        <Style x:Key="TitleStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="Margin" Value="0,0,0,16"/>
+        </Style>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Background" Value="#1E2126"/>
+            <Setter Property="Foreground" Value="#CBD5E1"/>
+            <Setter Property="CaretBrush" Value="#B6FF56"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="40"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#2A2D33"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="10">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                  Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd"
+                                Property="BorderBrush"
+                                Value="#3A3D45"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd"
+                                Property="BorderBrush"
+                                Value="#525866"/>
+                                <Setter TargetName="Bd"
+                                Property="Background"
+                                Value="#23262D"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ActiveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#B6FF56"/>
+            <Setter Property="Foreground" Value="#111214"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="16,10"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                        CornerRadius="12">
+                         CornerRadius="12"
+                         Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NotActiveButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="Padding" Value="16,8"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="12"
+                        Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#B6FF56"/>
+                    <Setter Property="Foreground" Value="#111214"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="IconButtonStyleGreen" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                        CornerRadius="6">
                             <ContentPresenter HorizontalAlignment="Center"
                                       VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#B6FF56"/>
+                    <Setter Property="Background" Value="#1E2126"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
-        <Style x:Key="NotActiveButton" TargetType="Button">
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#333333"/>
-            <Setter Property="Height" Value="40"/>
+        <Style x:Key="IconButtonStyleRed" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="14"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                CornerRadius="12">
+                CornerRadius="6">
                             <ContentPresenter HorizontalAlignment="Center"
                               VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#F4CB1515"/>
+                    <Setter Property="Background" Value="#1E2126"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="IconButtonStyleBasic" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                    <Setter Property="Background" Value="#1E2126"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="SortButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#2A2A3E"/>
+            <Setter Property="Foreground" Value="#B6FF56"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                            CornerRadius="8" 
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="ListViewItem">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListViewItem">
+                        <Border x:Name="Bd"
+                        Background="Transparent"
+                        CornerRadius="8">
+                            <ContentPresenter/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd"
+                                Property="Background"
+                                Value="#2A2D33"/>
+                            </Trigger>
+
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd"
+                                Property="Background"
+                                Value="#3A3D45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="FrameworkElement">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        </Style>
+
+        <Style TargetType="ListBoxItem">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ListBoxItem">
+                        <Border x:Name="Bd"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="10"
+                            Padding="{TemplateBinding Padding}">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="#2A2D33"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd"
+                                    Property="Background"
+                                    Value="#3A3D45"/>
+                                <Setter Property="Foreground"
+                                    Value="White"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="lvc:ColumnSeries">
+            <Setter Property="Foreground" Value="White"/>
+        </Style>
+
+        <Style TargetType="lvc:Axis">
+            <Setter Property="Foreground" Value="#94A3B8"/>
         </Style>
 
     </Window.Resources>
+
     <Grid>
-        <Button 
-            Content="Добавить запись"
-            Style="{StaticResource ActiveButton}"
-             Width="170"
-            Margin="411,0,756,0" Click="Button_Click"
-        />
-        <Button 
-            Content="Добавить категорию"
-            Style="{StaticResource NotActiveButton}"
-             Width="170"
-            Margin="647,0,520,0" Click="Button_Click_1"
-        />
+        <Border Width="260" HorizontalAlignment="Left" Background="#111214" BorderBrush="#303135" BorderThickness="0,0,1,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="24,24,24,48">
+                    <TextBlock x:Name="TitleApp" Text="💰 Finance Planner" FontSize="22" Foreground="White" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="16,0">
+
+                    <Button x:Name="DashboardButton" 
+                            Content="📊  Статистика" 
+                            Margin="0,0,0,8" 
+                            HorizontalContentAlignment="Left" 
+                            Padding="16,12"
+                            Style="{StaticResource ActiveButtonStyle}" 
+                            Width="188" Click="DashboardButton_Click" BorderBrush="{x:Null}"/>
+
+                    <Button x:Name="TransactionsButton" 
+                            Content="💳  Транзакции" 
+                            Margin="0,0,0,8" 
+                            HorizontalContentAlignment="Left" 
+                            Padding="16,12"
+                            Style="{StaticResource NotActiveButtonStyle}"
+                            Width="188" BorderBrush="{x:Null}" Click="TransactionsButton_Click"/>
+
+                    <Button x:Name="CategoriesButton" 
+                            Content="📁  Категории" 
+                            HorizontalContentAlignment="Left" 
+                            Padding="16,12"
+                            Style="{StaticResource NotActiveButtonStyle}"
+                            Width="188" BorderBrush="{x:Null}" Click="CategoriesButton_Click"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" Background="Transparent" Margin="16" Padding="12" CornerRadius="8">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Width="30" Height="30" CornerRadius="20" Background="#B6FF56" Margin="0,0,12,0">
+                            <TextBlock x:Name="UserInitials" Text="J" FontSize="16" FontWeight="SemiBold" Foreground="#111214" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="UserNameText" Text="John Doe" FontSize="14" FontWeight="Medium" Foreground="#F1F5F9"/>
+                            <TextBlock x:Name="UserEmailText" Text="john@example.com" FontSize="11" Foreground="#64748B"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+
+        <Grid Margin="260,0,0,0">
+            <Border Height="60" VerticalAlignment="Top" Background="#111214"  BorderBrush="#303135" BorderThickness="0,0,0,1">
+                <Grid Margin="24,0">
+                    <TextBlock x:Name="PageTitleText" Text="Статистика"
+                        Foreground="#F1F5F9"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="─" Width="40" Height="40" FontSize="16" Click="MinimizeWindow_Click" Style="{StaticResource IconButtonStyleBasic}"/>
+                        <Button Content="□" Width="40" Height="40" FontSize="16" Click="MaximizeWindow_Click" Style="{StaticResource IconButtonStyleBasic}"/>
+                        <Button Content="✕" Width="40" Height="40" FontSize="16" Click="CloseWindow_Click" Style="{StaticResource IconButtonStyleRed}"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid x:Name="ContentArea" Margin="0,60,0,0">
+                <ScrollViewer x:Name="DashboardPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="24">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="255*"/>
+                                <ColumnDefinition Width="25"/>
+                                <ColumnDefinition Width="133*"/>
+                                <ColumnDefinition Width="25"/>
+                                <ColumnDefinition Width="133*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="#1E2126" CornerRadius="12" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="Баланс" Foreground="#F1F5F9" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="DashboardBalanceText" Text="3,530 ₽" Foreground="#F1F5F9" FontSize="36" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Background="#1E2126" CornerRadius="12" Padding="20" Margin="1,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Доходы" Foreground="#F1F5F9" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="IncomeText" Text="5,800 ₽" Foreground="#B6FF56" FontSize="28" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="4" Background="#1E2126" CornerRadius="12" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="Расходы" Foreground="#F1F5F9" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="ExpensesText" Text="2,270 ₽" Foreground="#F4CB1515" FontSize="28" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <Grid Grid.Row="1" Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="717*"/>
+                                <ColumnDefinition Width="25"/>
+                                <ColumnDefinition Width="350*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="График расходов" Style="{StaticResource TitleStyle}"/>
+                                    <Border Background="#1E2126"
+                                            CornerRadius="12"
+                                            Padding="16">
+                                        <lvc:CartesianChart x:Name="ExpensesBarChart"
+                                                            Height="280"
+                                                            Background="Transparent"
+                                                            Foreground="Black"
+                                                            DataTooltip="{x:Null}">
+                                            <lvc:CartesianChart.AxisX>
+                                                <lvc:Axis LabelsRotation="0" ShowLabels="True">
+                                                    <lvc:Axis.Separator>
+                                                        <lvc:Separator Stroke="#2A2D33" StrokeThickness="1" StrokeDashArray="4,4"/>
+                                                    </lvc:Axis.Separator>
+                                                </lvc:Axis>
+                                            </lvc:CartesianChart.AxisX>
+
+                                            <lvc:CartesianChart.AxisY>
+                                                <lvc:Axis ShowLabels="True">
+                                                    <lvc:Axis.Separator>
+                                                        <lvc:Separator Stroke="#2A2D33" StrokeThickness="1" StrokeDashArray="4,4"/>
+                                                    </lvc:Axis.Separator>
+                                                </lvc:Axis>
+                                            </lvc:CartesianChart.AxisY>
+
+                                        </lvc:CartesianChart>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Категории" Style="{StaticResource TitleStyle}"/>
+                                    <Border Background="#1E2126" Height="280" CornerRadius="12">
+                                        <Grid>
+                                            <lvc:PieChart x:Name="ExpenseChart"
+                                                          InnerRadius="90"
+                                                          HoverPushOut="0"
+                                                          LegendLocation="None"
+                                                          Background="Transparent"
+                                                          Foreground="#F1F5F9"
+                                                          Height="280"
+                                                          BorderThickness="0">
+
+                                                <lvc:PieChart.DataTooltip>
+                                                    <lvc:DefaultTooltip SelectionMode="OnlySender"
+                                                                        Background="#F1F5F9"
+                                                                        Foreground="Black"
+                                                                        BorderThickness="0"/>
+                                                </lvc:PieChart.DataTooltip>
+                                            </lvc:PieChart>
+
+                                            <StackPanel VerticalAlignment="Center"
+                                                        HorizontalAlignment="Center">
+                                                <TextBlock x:Name="TotalExpenseText"
+                                                           Text="0 ₽"
+                                                           FontSize="30"
+                                                           FontWeight="Bold"
+                                                           Foreground="#F1F5F9"
+                                                           HorizontalAlignment="Center"/>
+                                                <TextBlock Text="Общие расходы"
+                                                           FontSize="13"
+                                                           Foreground="#64748B"
+                                                           HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Последние транзакции"
+                                            Style="{StaticResource TitleStyle}"/>
+                                <ListView x:Name="DashboardTransactionListView"
+                                          Background="Transparent"
+                                          BorderThickness="0"
+                                          MaxHeight="400"
+                                          HorizontalContentAlignment="Stretch">
+
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0,0,0,8"/>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#282F35"
+                                                    CornerRadius="8" 
+                                                    Padding="16" 
+                                                    >
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Border Grid.Column="0"
+                                                            Width="40"
+                                                            Height="40"
+                                                            CornerRadius="20"
+                                                            Background="{Binding IconBackground}"
+                                                            Margin="0,0,16,0">
+
+                                                        <TextBlock Text="{Binding Icon}"
+                                                                   FontSize="20"
+                                                                   Foreground="{Binding IconColor}"
+                                                                   HorizontalAlignment="Center"
+                                                                   VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1"
+                                                                VerticalAlignment="Center">
+
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Description, TargetNullValue='Без наименования'}"
+                                                                       FontSize="14"
+                                                                       FontWeight="Medium"
+                                                                       Foreground="#F1F5F9"/>
+
+                                                            <Border Background="#3C4E38"
+                                                                    CornerRadius="4"
+                                                                    Padding="6,2"
+                                                                    Margin="8,0,0,0">
+
+                                                                <TextBlock Text="{Binding Category}"
+                                                                           FontSize="11"
+                                                                           Foreground="#B6FF56"/>
+                                                            </Border>
+                                                        </StackPanel>
+
+                                                        <TextBlock Text="{Binding Date}"
+                                                                   FontSize="12"
+                                                                   Foreground="#64748B"
+                                                                   Margin="0,4,0,0"/>
+                                                    </StackPanel>
+
+                                                    <TextBlock Grid.Column="2"
+                                                               Text="{Binding AmountDisplay}"
+                                                               FontSize="16"
+                                                               FontWeight="SemiBold"
+                                                               Foreground="{Binding AmountColor}"
+                                                               VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+
+                <ScrollViewer x:Name="TransactionsPage" Visibility="Visible" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="24">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,24">
+                            <Button Content="Добавить транзакцию" Style="{StaticResource ActiveButtonStyle}" HorizontalAlignment="Right" Height="40" Click="Button_Click"/>
+                        </Grid>
+
+
+                        <Border Grid.Row="1" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,10">
+                                    <TextBox Text="Отсортировать" Background="{x:Null}" BorderBrush="{x:Null}" Foreground="#FFFAFAFA" HorizontalAlignment="Center"></TextBox>
+                                    <Button Click="SortByDate_Click" Style="{StaticResource SortButtonStyle}" Background="{x:Null}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="📅 По дате"/>
+                                            <TextBlock x:Name="DateArrow" Text=" ↓" Foreground="#B6FF56"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Click="SortByAmount_Click" Style="{StaticResource SortButtonStyle}" Background="{x:Null}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="💰 По сумме"/>
+                                            <TextBlock x:Name="AmountArrow" Text=" ↓" Foreground="#B6FF56"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Click="SortByCategory_Click" Style="{StaticResource SortButtonStyle}" Background="{x:Null}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="📁 По категории"/>
+                                            <TextBlock x:Name="CategoryArrow" Text=" ↓" Foreground="#B6FF56"/>
+                                        </StackPanel>
+                                    </Button>
+
+                                    <Button Click="SortByType_Click" Style="{StaticResource SortButtonStyle}" Background="{x:Null}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="🔄 По типу"/>
+                                            <TextBlock x:Name="TypeArrow" Text=" ↓" Foreground="#B6FF56"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                                <TextBlock Text="Все транзакции" Style="{StaticResource TitleStyle}"/>
+                                <ListView x:Name="AllTransactionListView" Background="Transparent" BorderThickness="0" HorizontalContentAlignment="Stretch">
+
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="ListViewItem">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0,0,0,8"/>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#282F35"
+                                                    CornerRadius="8" Padding="16" >
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Border Grid.Column="0" Width="40" Height="40" CornerRadius="20"
+                                                            Background="{Binding IconBackground}" Margin="0,0,16,0">
+                                                        <TextBlock Text="{Binding Icon}" FontSize="20"
+                                                                   Foreground="{Binding IconColor}"
+                                                                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Description, TargetNullValue='Без наименования'}"
+                                                                        FontSize="14"
+                                                                        FontWeight="Medium"
+                                                                        Foreground="#F1F5F9"/>
+
+                                                            <Border Background="#3C4E38"
+                                                                     CornerRadius="4"
+                                                                     Padding="6,2"
+                                                                     Margin="8,0,0,0">
+
+                                                                <TextBlock Text="{Binding Category}"
+                                                                            FontSize="11"
+                                                                            Foreground="#B6FF56"/>
+                                                            </Border>
+                                                        </StackPanel>
+                                                        <TextBlock Text="{Binding Date}" FontSize="12" Foreground="#64748B" Margin="0,4,0,0"/>
+                                                    </StackPanel>
+
+                                                    <TextBlock Grid.Column="2" Text="{Binding AmountDisplay}"
+                                                               FontSize="16" FontWeight="SemiBold"
+                                                               Foreground="{Binding AmountColor}"
+                                                               VerticalAlignment="Center" Margin="0,0,16,0"/>
+
+                                                    <StackPanel Grid.Column="3" Orientation="Horizontal">
+                                                        <Button Content="✎"
+                                                                Click="Button_Edit_Click"
+                                                                Tag="{Binding Id}"
+                                                                Style="{StaticResource IconButtonStyleGreen}"
+                                                                Margin="0,0,4,0"/>
+                                                        <Button Content="✕"
+                                                                Click="Delete_Click"
+                                                                Tag="{Binding Id}"
+                                                                Style="{StaticResource IconButtonStyleRed}"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+                <ScrollViewer x:Name="CategoriesPage" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="24">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="24"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Категории расходов" Style="{StaticResource TitleStyle}"/>
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <ListBox x:Name="ExpenseCategoriesListBox" Background="#1E2126" Height="400" Padding="8" Margin="0,0,0,16" BorderBrush="{x:Null}"></ListBox>
+                            </Border>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <Border >
+                                    <TextBox x:Name="NewExpenseCategoryTextBox" Grid.Column="0" Style="{StaticResource InputStyle}" Grid.ColumnSpan="2" Margin="0,25,8,0" BorderBrush="{x:Null}" FontSize="14" Height="NaN"/>
+                                </Border>
+                                <Button Grid.Column="2" Content="+" Style="{StaticResource ActiveButtonStyle}" Padding="20,0" Click="AddCategoryExpense_Click" Margin="0,27,0,0" FontWeight="Bold" FontSize="20" VerticalAlignment="Top" FontFamily="Roboto Black" Height="52"/>
+                            </Grid>
+                            <Button Content="Удалить" Margin="0,25,0,0" Height="40" Click="DeleteCategoryExpense_Click" >
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="#B6FF56"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="10,10">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Foreground" Value="#F4CB1515"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Категории доходов" Style="{StaticResource TitleStyle}"/>
+                            <Border Grid.Column="4" Style="{StaticResource CardStyle}">
+                                <ListBox x:Name="IncomeCategoriesListBox" Background="#1E2126" Height="400" Padding="8" Margin="0,0,0,16" BorderBrush="{x:Null}"></ListBox>
+                            </Border>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="8"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox x:Name="NewIncomeCategoryTextBox" Grid.Column="0" Style="{StaticResource InputStyle}" Margin="0,25,8,-2" BorderBrush="{x:Null}" Height="NaN"/>
+                                <Button Grid.Column="2" Content="+" Style="{StaticResource ActiveButtonStyle}" Padding="20,0" Click="AddCategoryIncome_Click" Margin="0,27,0,0" FontWeight="Bold" FontSize="20" VerticalAlignment="Top" FontFamily="Roboto Black" Height="49"/>
+                            </Grid>
+                            <Button Content="Удалить" Margin="0,25,0,0" Height="40" Click="DeleteCategoryIncome_Click" Tag="income">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Background" Value="Transparent"/>
+                                        <Setter Property="Foreground" Value="#B6FF56"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="16,10">
+                                                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="Foreground" Value="#F4CB1515"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+                <ScrollViewer x:Name="DashboardPage_Copy" Visibility="Collapsed" VerticalScrollBarVisibility="Auto">
+                    <Grid Margin="24">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid Grid.Row="0" Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="255*"/>
+                                <ColumnDefinition Width="25"/>
+                                <ColumnDefinition Width="133*"/>
+                                <ColumnDefinition Width="25"/>
+                                <ColumnDefinition Width="133*"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Background="#1E2126" CornerRadius="12" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="Баланс" Foreground="#F1F5F9" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="DashboardBalanceText1" Text="3,530 ₽" Foreground="#F1F5F9" FontSize="36" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Background="#1E2126" CornerRadius="12" Padding="20" Margin="1,0,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Доходы" Foreground="#F1F5F9" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="IncomeText1" Text="5,800 ₽" Foreground="#B6FF56" FontSize="28" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="4" Background="#1E2126" CornerRadius="12" Padding="20">
+                                <StackPanel>
+                                    <TextBlock Text="Расходы" Foreground="#F1F5F9" FontSize="14" FontWeight="Medium" Margin="0,0,0,8"/>
+                                    <TextBlock x:Name="ExpensesText1" Text="2,270 ₽" Foreground="#F4CB1515" FontSize="28" FontWeight="SemiBold"/>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <Grid Grid.Row="1" Margin="0,0,0,24">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="717*"/>
+                                <ColumnDefinition Width="25"/>
+                                <ColumnDefinition Width="350*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="График расходов" Style="{StaticResource TitleStyle}"/>
+                                    <Border Background="#1E2126"
+                                        CornerRadius="12"
+                                        Padding="16">
+                                        <lvc:CartesianChart x:Name="ExpensesBarChart1"
+                                            Height="280"
+                                            Background="Transparent"
+                                            Foreground="Black"
+                                            DataTooltip="{x:Null}">
+                                            <lvc:CartesianChart.AxisX>
+                                                <lvc:Axis LabelsRotation="0" ShowLabels="True">
+                                                    <lvc:Axis.Separator>
+                                                        <lvc:Separator Stroke="#2A2D33" StrokeThickness="1" StrokeDashArray="4,4"/>
+                                                    </lvc:Axis.Separator>
+                                                </lvc:Axis>
+                                            </lvc:CartesianChart.AxisX>
+
+                                            <lvc:CartesianChart.AxisY>
+                                                <lvc:Axis ShowLabels="True">
+                                                    <lvc:Axis.Separator>
+                                                        <lvc:Separator Stroke="#2A2D33" StrokeThickness="1" StrokeDashArray="4,4"/>
+                                                    </lvc:Axis.Separator>
+                                                </lvc:Axis>
+                                            </lvc:CartesianChart.AxisY>
+
+                                        </lvc:CartesianChart>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                                <StackPanel>
+                                    <TextBlock Text="Категории" Style="{StaticResource TitleStyle}"/>
+                                    <Border Background="#1E2126" Height="280" CornerRadius="12">
+                                        <Grid>
+                                            <lvc:PieChart x:Name="ExpenseChart1"
+                                                InnerRadius="90"
+                                                HoverPushOut="0"
+                                                LegendLocation="None"
+                                                Background="Transparent"
+                                                Foreground="#F1F5F9"
+                                                Height="280"
+                                                BorderThickness="0">
+
+                                                <lvc:PieChart.DataTooltip>
+                                                    <lvc:DefaultTooltip SelectionMode="OnlySender"
+                                                        Background="#F1F5F9"
+                                                        Foreground="Black"
+                                                        BorderThickness="0"/>
+                                                </lvc:PieChart.DataTooltip>
+                                            </lvc:PieChart>
+
+                                            <StackPanel VerticalAlignment="Center"
+                                                HorizontalAlignment="Center">
+                                                <TextBlock x:Name="TotalExpenseText1"
+                                                    Text="0 ₽"
+                                                    FontSize="30"
+                                                    FontWeight="Bold"
+                                                    Foreground="#F1F5F9"
+                                                    HorizontalAlignment="Center"/>
+                                                <TextBlock Text="Общие расходы"
+                                                    FontSize="13"
+                                                    Foreground="#64748B"
+                                                    HorizontalAlignment="Center"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                        <Border Grid.Row="2" Style="{StaticResource CardStyle}">
+                            <StackPanel>
+                                <TextBlock Text="Последние транзакции"
+                                    Style="{StaticResource TitleStyle}"/>
+                                <ListView x:Name="DashboardTransactionListView1"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    MaxHeight="400"
+                                    HorizontalContentAlignment="Stretch">
+
+                                    <ListView.ItemContainerStyle>
+                                        <Style TargetType="{x:Type ListViewItem}">
+                                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                            <Setter Property="Padding" Value="0"/>
+                                            <Setter Property="Margin" Value="0,0,0,8"/>
+                                        </Style>
+                                    </ListView.ItemContainerStyle>
+
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate>
+                                            <Border Background="#282F35"
+                                                CornerRadius="8" 
+                                                Padding="16" 
+                                                    >
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="Auto"/>
+                                                    </Grid.ColumnDefinitions>
+
+                                                    <Border Grid.Column="0"
+                                                        Width="40"
+                                                        Height="40"
+                                                        CornerRadius="20"
+                                                        Background="{Binding IconBackground}"
+                                                        Margin="0,0,16,0">
+
+                                                        <TextBlock Text="{Binding Icon}"
+                                                            FontSize="20"
+                                                            Foreground="{Binding IconColor}"
+                                                            HorizontalAlignment="Center"
+                                                            VerticalAlignment="Center"/>
+                                                    </Border>
+
+                                                    <StackPanel Grid.Column="1"
+                                                        VerticalAlignment="Center">
+
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="{Binding Description, TargetNullValue=Без наименования}"
+                                                                FontSize="14"
+                                                                FontWeight="Medium"
+                                                                Foreground="#F1F5F9"/>
+
+                                                            <Border Background="#3C4E38"
+                                                                CornerRadius="4"
+                                                                Padding="6,2"
+                                                                Margin="8,0,0,0">
+
+                                                                <TextBlock Text="{Binding Category}"
+                                                                    FontSize="11"
+                                                                    Foreground="#B6FF56"/>
+                                                            </Border>
+                                                        </StackPanel>
+
+                                                        <TextBlock Text="{Binding Date}"
+                                                            FontSize="12"
+                                                            Foreground="#64748B"
+                                                            Margin="0,4,0,0"/>
+                                                    </StackPanel>
+
+                                                    <TextBlock Grid.Column="2"
+                                                        Text="{Binding AmountDisplay}"
+                                                        FontSize="16"
+                                                        FontWeight="SemiBold"
+                                                        Foreground="{Binding AmountColor}"
+                                                        VerticalAlignment="Center"/>
+                                                </Grid>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>
+
+    
+                    
+
+        

@@ -16,27 +16,28 @@
 
     <Window.Resources>
         <Style x:Key="ActiveButton" TargetType="Button">
-            <Setter Property="Foreground" Value="Black"/>
-            <Setter Property="Background" Value="#D385ff"/>
+            <Setter Property="Foreground" Value="#111214"/>
+            <Setter Property="Background" Value="#B6FF56"/>
             <Setter Property="Height" Value="40"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Medium"/>
             <Setter Property="Effect">
                 <Setter.Value>
                     <DropShadowEffect
-                     Color="#D385FF"
-                     BlurRadius="30"
-                     ShadowDepth="0"
-                     Opacity="0.3"/>
+                        Color="#B6FF56"
+                        BlurRadius="20"
+                        ShadowDepth="0"
+                        Opacity="0.2"/>
                 </Setter.Value>
             </Setter>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                     CornerRadius="12">
+                                CornerRadius="12">
                             <ContentPresenter HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                                              VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -44,8 +45,8 @@
         </Style>
 
         <Style x:Key="NotActiveButton" TargetType="Button">
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#333333"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="Background" Value="#1E2126"/>
             <Setter Property="Height" Value="40"/>
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="FontSize" Value="14"/>
@@ -53,9 +54,9 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-             CornerRadius="12">
+                                CornerRadius="12">
                             <ContentPresenter HorizontalAlignment="Center"
-                           VerticalAlignment="Center"/>
+                                              VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -63,13 +64,13 @@
         </Style>
 
         <Style x:Key="TextboxStyle" TargetType="TextBox">
-            <Setter Property="Background" Value="#333333"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderBrush" Value="#444444"/>
+            <Setter Property="Background" Value="#1E2126"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Padding" Value="10,5"/>
+            <Setter Property="Padding" Value="12,10"/>
             <Setter Property="FontSize" Value="14"/>
-            <Setter Property="Height" Value="40"/>
+            <Setter Property="Height" Value="42"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="TextBox">
@@ -78,7 +79,7 @@
                                 BorderThickness="{TemplateBinding BorderThickness}"
                                 CornerRadius="12">
                             <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="5"/>
+                                          Margin="12,0"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
@@ -86,11 +87,11 @@
         </Style>
 
         <Style x:Key="ComboxStyle" TargetType="ComboBox">
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="Background" Value="#333333"/>
-            <Setter Property="BorderBrush" Value="#444444"/>
+            <Setter Property="Foreground" Value="#F1F5F9"/>
+            <Setter Property="Background" Value="#1E2126"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Height" Value="40"/>
+            <Setter Property="Height" Value="42"/>
             <Setter Property="FontSize" Value="14"/>
 
             <Setter Property="Template">
@@ -98,9 +99,9 @@
                     <ControlTemplate TargetType="ComboBox">
                         <Grid>
                             <Border Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}"
-                            BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="12"/>
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="12"/>
 
                             <Grid>
                                 <Grid.ColumnDefinitions>
@@ -109,19 +110,19 @@
                                 </Grid.ColumnDefinitions>
 
                                 <ContentPresenter
-                            Margin="12,0,0,0"
-                            VerticalAlignment="Center"
-                            Content="{TemplateBinding SelectionBoxItem}"
-                            IsHitTestVisible="False"/>
+                                    Margin="12,0,0,0"
+                                    VerticalAlignment="Center"
+                                    Content="{Binding SelectedItem.CategoryName,
+                                                      RelativeSource={RelativeSource TemplatedParent}}"
+                                    IsHitTestVisible="False"/>
 
                                 <ToggleButton x:Name="toggleButton" 
-                                      Grid.Column="1"
-                                      IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
-                                      Background="Transparent"
-                                      BorderThickness="0"
-                                      Focusable="False"
-                                      FocusVisualStyle="{x:Null}">
-
+                                              Grid.Column="1"
+                                              IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                              Background="Transparent"
+                                              BorderThickness="0"
+                                              Focusable="False"
+                                              FocusVisualStyle="{x:Null}">
                                     <ToggleButton.Style>
                                         <Style TargetType="ToggleButton">
                                             <Setter Property="Background" Value="Transparent"/>
@@ -130,38 +131,30 @@
                                                     <ControlTemplate TargetType="ToggleButton">
                                                         <Border Background="{TemplateBinding Background}">
                                                             <Path Data="M 0 0 L 5 5 L 10 0"
-                                                          Stroke="White"
-                                                          StrokeThickness="2"
-                                                          HorizontalAlignment="Center"
-                                                          VerticalAlignment="Center"/>
+                                                                  Stroke="#F1F5F9"
+                                                                  StrokeThickness="2"
+                                                                  HorizontalAlignment="Center"
+                                                                  VerticalAlignment="Center"/>
                                                         </Border>
                                                     </ControlTemplate>
                                                 </Setter.Value>
                                             </Setter>
-                                            <Style.Triggers>
-                                                <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter Property="Background" Value="Transparent"/>
-                                                </Trigger>
-                                                <Trigger Property="IsPressed" Value="True">
-                                                    <Setter Property="Background" Value="Transparent"/>
-                                                </Trigger>
-                                            </Style.Triggers>
                                         </Style>
                                     </ToggleButton.Style>
                                 </ToggleButton>
                             </Grid>
 
                             <Popup IsOpen="{TemplateBinding IsDropDownOpen}"
-                           Placement="Bottom"
-                           Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
-                           AllowsTransparency="True"
-                           Focusable="False"
-                           PopupAnimation="Fade">
-                                <Border Background="#2F2F2F"
-                                CornerRadius="12"
-                                 Margin="0,5,0,0"
-                                BorderBrush="#555555"
-                                BorderThickness="1">
+                                   Placement="Bottom"
+                                   Width="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}"
+                                   AllowsTransparency="True"
+                                   Focusable="False"
+                                   PopupAnimation="Fade">
+                                <Border Background="#1E2126"
+                                        CornerRadius="12"
+                                        Margin="0,5,0,0"
+                                        BorderBrush="#334155"
+                                        BorderThickness="1">
                                     <ScrollViewer MaxHeight="200">
                                         <ItemsPresenter/>
                                     </ScrollViewer>
@@ -175,28 +168,24 @@
             <Setter Property="ItemContainerStyle">
                 <Setter.Value>
                     <Style TargetType="ComboBoxItem">
-                        <Setter Property="Foreground" Value="White"/>
+                        <Setter Property="Foreground" Value="#F1F5F9"/>
                         <Setter Property="Background" Value="Transparent"/>
-                        <Setter Property="Padding" Value="12, 12"/>
+                        <Setter Property="Padding" Value="12,10"/>
                         <Setter Property="Cursor" Value="Hand"/>
                         <Setter Property="Template">
                             <Setter.Value>
                                 <ControlTemplate TargetType="ComboBoxItem">
                                     <Border x:Name="border"
-                                Background="{TemplateBinding Background}"
-                                BorderThickness="0"
-                                CornerRadius="8"
-                                Margin="4,4">
+                                            Background="{TemplateBinding Background}"
+                                            CornerRadius="8"
+                                            Margin="4">
                                         <ContentPresenter HorizontalAlignment="Left"
-                                              VerticalAlignment="Center"
-                                              Margin="8,8"/>
+                                                          VerticalAlignment="Center"/>
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="border" Property="Background" Value="#444444"/>
-                                        </Trigger>
-                                        <Trigger Property="IsFocused" Value="True">
-                                            <Setter TargetName="border" Property="BorderBrush" Value="Transparent"/>
+                                            <Setter TargetName="border" Property="Background" Value="#B6FF56"/>
+                                            <Setter Property="Foreground" Value="#111214"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -206,6 +195,7 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
         <Style x:Key="CloseButtonStyle" TargetType="Button">
             <Setter Property="Width" Value="34"/>
             <Setter Property="Height" Value="35"/>
@@ -214,90 +204,118 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="Focusable" Value="False"/>
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Foreground" Value="#94A3B8"/>
             <Setter Property="BorderBrush" Value="{x:Null}"/>
             <Setter Property="Template">
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                        CornerRadius="10">
+                                CornerRadius="10">
                             <ContentPresenter HorizontalAlignment="Center"
-                                      VerticalAlignment="Center"/>
+                                              VerticalAlignment="Center"/>
                         </Border>
                     </ControlTemplate>
                 </Setter.Value>
             </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#DC2626"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
     </Window.Resources>
 
-    <Grid Height="590">
-        <Border
-            Background="#2A2A2A"
-            CornerRadius="20"
-            Padding="25" Height="570" VerticalAlignment="Center" HorizontalAlignment="Center" Width="440" Grid.Row="1">
+    <Grid>
+        <Border Background="#111214"
+                CornerRadius="20"
+                Padding="25" 
+                Width="460" 
+                Height="Auto">
             <Border.Effect>
                 <DropShadowEffect
                     BlurRadius="40"
                     ShadowDepth="0"
                     Color="Black"
-                    Opacity="0.4"/>
+                    Opacity="0.5"/>
             </Border.Effect>
+
             <StackPanel>
                 <Button Style="{StaticResource CloseButtonStyle}"
-        Click="Close_Click"
-        VerticalAlignment="Center" 
-        HorizontalAlignment="Right"/>
+                        Click="Close_Click"
+                        VerticalAlignment="Center" 
+                        HorizontalAlignment="Right"/>
 
-                <TextBlock Text="Добавить запись"
-                FontSize="22"
-                FontWeight="Bold"
-                Foreground="White"
-                Margin="0,0,0,20" FontFamily="Nirmala Text Semilight" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                <TextBlock x:Name="AddItemTitle"  Text="Добавить запись"
+                           FontSize="22"
+                           FontWeight="Bold"
+                           Foreground="#F1F5F9"
+                           Margin="0,0,0,24" 
+                           HorizontalAlignment="Center"/>
+                <TextBlock x:Name="EditItemTitle"  Text="Изменить запись"
+                            FontSize="22"
+                            Visibility="Collapsed"
+                            FontWeight="Bold"
+                            Foreground="#F1F5F9"
+                            Margin="0,0,0,24" 
+                            HorizontalAlignment="Center"/>
 
                 <StackPanel Orientation="Horizontal"
-                    Margin="0,0,0,20">
-
-                    <Button x:Name="btn_expense" Width="195" Style="{StaticResource ActiveButton}" Content="Расход" Click="btn_expense_Click"/>
-
-                    <Button x:Name="btn_income" Content="Доход"
-                        Width="195"
-                        Style="{StaticResource NotActiveButton}" Click="btn_income_Click" RenderTransformOrigin="0.5,0.5">
-                        <Button.RenderTransform>
-                            <TransformGroup>
-                                <ScaleTransform/>
-                                <SkewTransform AngleY="-0.155"/>
-                                <RotateTransform/>
-                                <TranslateTransform Y="-0.247"/>
-                            </TransformGroup>
-                        </Button.RenderTransform>
-                    </Button>
+                            Margin="0,0,0,20">
+                    <Button x:Name="btn_expense" 
+                            Width="200" 
+                            Style="{StaticResource ActiveButton}" 
+                            Content="Расход" 
+                            Click="btn_expense_Click"/>
+                    <Button x:Name="btn_income" 
+                            Width="200" 
+                            Margin="10,0,0,0"
+                            Style="{StaticResource NotActiveButton}" 
+                            Content="Доход" 
+                            Click="btn_income_Click"/>
                 </StackPanel>
 
                 <TextBlock Text="Категория"
-                    Foreground="#BBBBBB"
-                    Margin="0,0,0,5"/>
+                           Foreground="#94A3B8"
+                           FontSize="13"
+                           Margin="0,0,0,6"/>
 
-                <ComboBox x:Name="cmb_category" Style="{StaticResource ComboxStyle}"
-                    Margin="0,0,0,15">
-                </ComboBox>
+                <ComboBox x:Name="cmb_category" 
+                          Style="{StaticResource ComboxStyle}"
+                          Margin="0,0,0,16"/>
 
                 <TextBlock Text="Сумма"
-                      Foreground="#BBBBBB"
-                      Margin="0,0,0,5"/>
+                           Foreground="#94A3B8"
+                           FontSize="13"
+                           Margin="0,0,0,6"/>
 
-                <TextBox x:Name="txt_amount" Style="{StaticResource TextboxStyle}"
-                      Margin="0,0,0,15"/>
+                <TextBox x:Name="txt_amount" 
+                         Style="{StaticResource TextboxStyle}"
+                         Margin="0,0,0,16"/>
 
                 <TextBlock Text="Описание"
-                      Foreground="#BBBBBB"
-                      Margin="0,0,0,5"/>
+                           Foreground="#94A3B8"
+                           FontSize="13"
+                           Margin="0,0,0,6"/>
 
-                <TextBox x:Name="txt_description" Style="{StaticResource TextboxStyle}"
-                      Margin="0,0,0,25"/>
-                <Button x:Name="btn_additem" Content="Добавить запись"
-                      Style="{StaticResource ActiveButton}" Click="Button_Click"/>
+                <TextBox x:Name="txt_description" 
+                         Style="{StaticResource TextboxStyle}"
+                         Margin="0,0,0,24"/>
+
+                <Button x:Name="btn_additem"
+                        Visibility="Visible"
+                        Content="Добавить запись"
+                        Style="{StaticResource ActiveButton}" 
+                        Click="Add_Click"
+                        Height="44"/>
+
+                <Button x:Name="btn_edititem"
+                        Visibility="Collapsed"
+                        Content="Применить"
+                        Style="{StaticResource ActiveButton}" 
+                        Click="Edit_Click"
+                        Height="44"/>
             </StackPanel>
         </Border>
-
     </Grid>
 </Window>
